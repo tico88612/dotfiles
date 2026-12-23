@@ -1,3 +1,4 @@
+{{- $enableIterm2 := promptBoolOnce . "enableIterm2" "Enable iTerm2 config" false -}}
 {{- $enableSSH := promptBoolOnce . "enableSSH" "Enable SSH configuration" -}}
 {{- $enableGitIdentity := promptBoolOnce . "enableGitIdentity" "Enable Git identity and commit signing" -}}
 sourceDir = {{ .chezmoi.workingTree | quote }}
@@ -8,6 +9,6 @@ identity = {{ joinPath .chezmoi.homeDir ".config" "chezmoi" "age-key.txt" | quot
 recipient = "age1jwadddncvd4sn8cq5gp05tr0yrkz5cafem9fsdnnwcapz4y9dexslt9vmy"
 
 [data]
-enableIterm2 = false
+enableIterm2 = {{ $enableIterm2 }}
 enableGitIdentity = {{ $enableGitIdentity }}
 enableSSH = {{ $enableSSH }}
